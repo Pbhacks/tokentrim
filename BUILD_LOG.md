@@ -20,3 +20,24 @@
 **Tomorrow:**
 - Build `/api/intake` with structured LLM JSON extraction, per-IP rate limiting, and a hard `$5/day` spend cap, plus `PROMPTS.md`.
 - Build the multi-line Workload Input UI with `localStorage` persistence, plain-English intake box, `"Inferred"` field badges, and review-before-calculate workflow.
+
+## Day 2 — 2026-12-17
+**Hours worked:** 4.5
+**Shipped today:**
+- Implemented server-side Plain-English intake (`POST /api/intake`, `src/lib/intake/llmClient.ts`, `src/lib/intake/prompt.ts`) using `gemini-2.5-flash-lite` with an 8s timeout, strict JSON output, and Zod validation + catalog alias normalization.
+- Added Postgres-backed per-IP sliding-window rate limiting and an atomic `$5.00/day` hard spend cap (`src/lib/security/guardrails.ts`, `src/lib/db/client.ts`) with in-memory fallback when no DB is configured.
+- Built the multi-line Workload Builder UI (`src/components/WorkloadBuilder.tsx`) and initial deterministic Results view (`src/components/ResultsSection.tsx`) with `localStorage` draft persistence, an AI On/Off toggle, `"Inferred"` field badges, and a mandatory review-before-calculate workflow.
+- Documented the intake prompt, Zod schema, and prompt iteration failures in `PROMPTS.md`.
+- Added 6 new unit tests covering prompt grounding, `NO_KEY` fallback, 2,500-char bounds, rate limiting, and `$5/day` cap enforcement (18/18 tests passing in `TESTS.md`).
+
+**Learned:**
+- A `GEMINI_API_KEY` prefixed with `AQ.` can still belong to Google AI Studio (`generativelanguage.googleapis.com/v1beta`) rather than Vertex AI Express (`aiplatform.googleapis.com`), which failed with HTTP 403 `SERVICE_DISABLED` during our first live smoke test. Testing against the real endpoint caught it immediately.
+- Enforcing the `$5/day` budget atomically in Postgres (`WHERE spent_usd + $2 <= $3`) prevents serverless cold-starts or concurrent bursts from overshooting the daily cap.
+
+**Stuck on:**
+- First live `/api/intake` call returned HTTP 502 due to the Vertex Express endpoint assumption, and the first successful parse mapped `"GPT-4-class"` to `gpt-5` instead of `gpt-4o` before expanding `MODEL_ALIASES`. Fixed both and verified Supabase `tokentrim_daily_spend` + `tokentrim_rate_limits` rows live.
+
+**Tomorrow:**
+- Upgrade the Results Page with an interactive lever breakdown chart, `>$1,000/mo` Meterline call booking CTA, and `<$50/mo` price-drop alert mode.
+- Wire lead capture & persistent reports (`POST /api/reports`) to Supabase Postgres and Resend transactional emails.
+- Build public shareable report pages (`/r/[id]` with email and company name stripped) and dynamic `opengraph-image.tsx` cards.

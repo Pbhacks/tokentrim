@@ -18,7 +18,7 @@ To run the full CI check suite (lint, type-check, tests, production build):
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-## Test Inventory (12 Tests)
+## Test Inventory (18 Tests)
 
 ### 1. Cost Engine Suite — `src/lib/engine/__tests__/costEngine.test.ts` (8 tests)
 
@@ -49,3 +49,21 @@ npm run lint && npm run typecheck && npm test && npm run build
     Verifies plain conversational prose from a failing LLM returns `{ success: false }` so the UI triggers manual fallback.
 12. **`rejects JSON violating schema bounds (negative tokens, empty lines, invalid taskType)`**
     Verifies Zod rejects out-of-range numbers (`requestsPerMonth: -500`, `repeatedPrefixShare: 1.5`) and unknown task enums.
+
+### 3. Prompt & LLM Fallback Suite — `src/lib/intake/__tests__/llmClient.test.ts` (3 tests)
+
+13. **`embeds all 7 providers and allowed task/quality enums in system prompt`**
+    Confirms `buildIntakeSystemPrompt()` grounds every provider (`openai`, `anthropic`, `google`, `mistral`, `deepseek`, `groq`, `together`) and `inferredFields` instructions.
+14. **`returns clean NO_KEY fallback when AI is turned off (no keys configured)`**
+    Verifies `extractWorkloadWithLlm()` returns `{ ok: false, code: "NO_KEY" }` cleanly without throwing when keys are absent.
+15. **`enforces max description length of 2,500 chars on intake request payload`**
+    Confirms `IntakeRequestSchema` rejects oversized input (`2,501` chars) before any LLM call runs.
+
+### 4. Security Guardrails Suite — `src/lib/security/__tests__/guardrails.test.ts` (3 tests)
+
+16. **`enforces per-IP sliding window rate limits and resets after window expires`**
+    Verifies per-IP request throttling, IP isolation, and automatic window reset.
+17. **`clamps configured daily spend cap to never exceed $5.00/day`**
+    Confirms `getDailySpendCapUsd()` clamps misconfigured env caps above `$5.00` down to `$5.00`.
+18. **`blocks LLM requests once the daily spend cap is reached`**
+    Verifies `checkAndReserveInMemorySpend()` rejects calls past `$5.00/day` and resets cleanly on the next UTC date.
