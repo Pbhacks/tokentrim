@@ -1,35 +1,49 @@
-import Link from "next/link";
+import { WorkloadBuilder } from "@/components/WorkloadBuilder";
 import { MODEL_CATALOG, PROVIDER_META } from "@/lib/pricing/catalog";
 
 export default function HomePage() {
   const providerCount = Object.keys(PROVIDER_META).length;
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-16">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-          TokenTrim by Meterline
-        </span>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900">
-          Cut your LLM bill without guessing on quality.
-        </h1>
-        <p className="mt-3 max-w-2xl text-lg text-slate-600">
-          Deterministic cost optimization across {providerCount} providers and{" "}
-          {MODEL_CATALOG.length} models — covering model downgrades, prompt
-          caching, 24h batching, and smart request routing.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3 text-sm text-slate-500">
-          <span className="rounded-lg bg-slate-100 px-3 py-1.5 font-medium text-slate-700">
-            Day 1 Build: Core Pricing Catalog &amp; Deterministic Cost Engine
-          </span>
-          <Link
-            href="#catalog-preview"
-            className="rounded-lg border border-slate-200 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50"
-          >
-            View {MODEL_CATALOG.length} Indexed Models
-          </Link>
+    <div className="min-h-screen bg-slate-50">
+      <header className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 font-mono text-sm font-bold text-emerald-400">
+              TT
+            </div>
+            <span className="text-lg font-bold tracking-tight text-slate-900">
+              TokenTrim
+            </span>
+            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+              by Meterline
+            </span>
+          </div>
+          <div className="hidden items-center gap-4 text-xs font-medium text-slate-600 sm:flex">
+            <span>{providerCount} Providers</span>
+            <span aria-hidden="true">·</span>
+            <span>{MODEL_CATALOG.length} Models</span>
+            <span aria-hidden="true">·</span>
+            <span>No Login Required</span>
+          </div>
         </div>
-      </div>
-    </main>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <section className="mb-8 max-w-3xl">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Stop overpaying for frontier LLM tokens.
+          </h1>
+          <p className="mt-3 text-base text-slate-600 sm:text-lg">
+            Audit your monthly API spend across {providerCount} providers in 30
+            seconds. See exact savings from model downgrades, prompt caching,
+            24-hour batching, and smart routing—backed by published pricing and
+            benchmarks.
+          </p>
+        </section>
+
+        <WorkloadBuilder />
+      </main>
+    </div>
   );
 }
