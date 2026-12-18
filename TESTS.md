@@ -18,7 +18,7 @@ To run the full CI check suite (lint, type-check, tests, production build):
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-## Test Inventory (18 Tests)
+## Test Inventory (22 Tests)
 
 ### 1. Cost Engine Suite — `src/lib/engine/__tests__/costEngine.test.ts` (8 tests)
 
@@ -67,3 +67,14 @@ npm run lint && npm run typecheck && npm test && npm run build
     Confirms `getDailySpendCapUsd()` clamps misconfigured env caps above `$5.00` down to `$5.00`.
 18. **`blocks LLM requests once the daily spend cap is reached`**
     Verifies `checkAndReserveInMemorySpend()` rejects calls past `$5.00/day` and resets cleanly on the next UTC date.
+
+### 5. Reports, Lead Validation & PII Sanitization Suite — `src/lib/reports/__tests__/reports.test.ts` (4 tests)
+
+19. **`strips email, companyName, role, and spendBand from public report objects`**
+    Verifies `sanitizePublicReport` removes all private lead fields before serving `/r/[id]` or OG metadata.
+20. **`rejects invalid emails, unknown models, and populated honeypot fields`**
+    Confirms `SaveReportRequestSchema` blocks bad emails, forged model IDs, and bot honeypot fills.
+21. **`saves and reads sanitized public reports cleanly without DATABASE_URL (in-memory fallback)`**
+    Exercises full save-and-read flow and verifies private fields never appear in public output.
+22. **`rejects malformed report IDs before querying storage`**
+    Ensures invalid/traversal report IDs return `null` safely without hitting Postgres.

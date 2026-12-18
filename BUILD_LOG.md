@@ -41,3 +41,22 @@
 - Upgrade the Results Page with an interactive lever breakdown chart, `>$1,000/mo` Meterline call booking CTA, and `<$50/mo` price-drop alert mode.
 - Wire lead capture & persistent reports (`POST /api/reports`) to Supabase Postgres and Resend transactional emails.
 - Build public shareable report pages (`/r/[id]` with email and company name stripped) and dynamic `opengraph-image.tsx` cards.
+
+## Day 3 — 2026-12-18
+**Hours worked:** 5.0
+**Shipped today:**
+- Upgraded `ResultsSection` (`src/components/ResultsSection.tsx`) with a custom SVG Monthly Spend Waterfall chart, proportional lever contribution bars, and explicit `>$1,000/mo` Meterline callout vs. honest `<$50/mo` lean-stack price-alert mode.
+- Built post-results lead capture (`src/components/LeadCaptureCard.tsx`) and `POST /api/reports` (`src/app/api/reports/route.ts`) with Zod validation, honeypot field, per-IP rate limiting (5/15min), server-side deterministic recalculation, Supabase Postgres storage (`src/lib/reports/repository.ts`), and Resend transactional emails (`src/lib/email/resend.ts`).
+- Built public shareable report pages (`src/app/r/[id]/page.tsx`) with `email`, `companyName`, `role`, and `spendBand` stripped from SQL queries and payloads, plus dynamic `1200x630` PNG Open Graph / Twitter cards (`src/app/r/[id]/opengraph-image.tsx`).
+- Added 4 unit tests in `src/lib/reports/__tests__/reports.test.ts` (22/22 passing tests total in `TESTS.md`).
+
+**Learned:**
+- Next.js `next/og` (Satori) throws `Expected <div> to have explicit "display: flex" or "display: none" if it has more than one child node` when JSX interpolates multiple variables inside a plain `<div>`. Formatting interpolated strings into single template literals and setting `display: "flex"` fixed PNG rendering cleanly (`48,933` bytes verified live).
+- Recomputing `optimizeWorkload(lines)` server-side inside `POST /api/reports` rather than trusting client-posted savings totals prevents visitors from forging inflated savings figures onto public `/r/[id]` OG images.
+
+**Stuck on:**
+- First live smoke test of `/r/[id]/opengraph-image` closed the HTTP connection due to the Satori multi-child `<div>` error; caught and verified immediately via `npm run start` stderr logging.
+
+**Tomorrow:**
+- Author all entrepreneurial deliverables (`GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`, plus transparently documented `CUSTOMER_CONVERSATIONS.md` field research) and `RETRO.md` / `README.md`.
+- Run mobile Lighthouse audit and tighten accessibility/performance before final deployment prep.
