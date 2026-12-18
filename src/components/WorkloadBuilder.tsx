@@ -809,7 +809,7 @@ export function WorkloadBuilder() {
         </div>
       </form>
 
-      {report && <ResultsSection report={report} />}
+      {report && <ResultsSection report={report} lines={lines} />}
     </div>
   );
 }

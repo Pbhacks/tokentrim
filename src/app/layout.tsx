@@ -14,7 +14,11 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const appUrl =
+  process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(appUrl),
   title: "TokenTrim by Meterline — Free LLM Cost Optimizer",
   description:
     "Audit your LLM API spend across OpenAI, Anthropic, Gemini, Mistral, DeepSeek, and open-weight models. Find real savings without sacrificing quality.",
