@@ -56,11 +56,17 @@ export async function ensureDbSchema(): Promise<boolean> {
           company_name TEXT,
           role TEXT,
           spend_band TEXT,
+          price_drop_alerts BOOLEAN NOT NULL DEFAULT FALSE,
           workload_json JSONB NOT NULL,
           report_json JSONB NOT NULL,
           total_monthly_savings DOUBLE PRECISION NOT NULL,
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
+      `);
+
+      await pool.query(`
+        ALTER TABLE tokentrim_reports
+        ADD COLUMN IF NOT EXISTS price_drop_alerts BOOLEAN NOT NULL DEFAULT FALSE;
       `);
     })().catch((err) => {
       globalThis.__tokentrimSchemaReady = undefined;
