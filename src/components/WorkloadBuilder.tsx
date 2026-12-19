@@ -341,7 +341,7 @@ export function WorkloadBuilder() {
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-medium text-slate-500">
+                <span className="text-xs font-medium text-slate-600">
                   Try an example:
                 </span>
                 {SAMPLE_PROMPTS.map((sample) => (
@@ -360,7 +360,7 @@ export function WorkloadBuilder() {
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-slate-500">
+                <span className="font-mono text-xs text-slate-600">
                   {plainEnglish.length}/{MAX_INTAKE_DESCRIPTION_LENGTH}
                 </span>
                 <button
@@ -559,7 +559,7 @@ export function WorkloadBuilder() {
                         </option>
                       ))}
                     </select>
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-[11px] text-slate-600">
                       ${activeModel.inputPer1M}/1M in · $
                       {activeModel.outputPer1M}/1M out
                       {activeModel.cacheReadPer1M !== null
@@ -749,7 +749,7 @@ export function WorkloadBuilder() {
                       }
                       className="mt-3 w-full accent-indigo-600"
                     />
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-[11px] text-slate-600">
                       ~{prefixTokens.toLocaleString()} static tokens/req (system
                       prompt / context)
                     </p>
@@ -785,7 +785,7 @@ export function WorkloadBuilder() {
                       }
                       className="mt-3 w-full accent-emerald-600"
                     />
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-[11px] text-slate-600">
                       Traffic that can wait up to 24h for Batch API pricing
                     </p>
                   </div>
