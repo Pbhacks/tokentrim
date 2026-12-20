@@ -5,6 +5,8 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { ResultsSection } from "@/components/ResultsSection";
 import { getPublicReportById } from "@/lib/reports/repository";
 
+export const dynamic = "force-dynamic";
+
 function formatUsd(amount: number): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -77,27 +79,28 @@ export default async function PublicReportPage({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen overflow-x-hidden bg-slate-50">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 font-mono text-sm font-bold text-emerald-400">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3.5 sm:px-6 sm:py-4">
+          <Link href="/" className="flex items-center gap-2 min-w-0">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-mono text-sm font-bold text-emerald-400">
               TT
             </div>
             <span className="text-lg font-bold tracking-tight text-slate-900">
               TokenTrim
             </span>
-            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+            <span className="hidden rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 sm:inline-block">
               by Meterline
             </span>
           </Link>
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 sm:px-4"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Audit Your Own Stack
+            <span className="sm:hidden">Audit Stack</span>
+            <span className="hidden sm:inline">Audit Your Own Stack</span>
           </Link>
         </div>
       </header>

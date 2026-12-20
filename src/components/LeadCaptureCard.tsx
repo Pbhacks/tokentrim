@@ -102,7 +102,7 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
     return (
       <div className="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-6 space-y-4">
         <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-800 text-white">
             <Check className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
