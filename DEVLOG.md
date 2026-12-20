@@ -1,0 +1,10 @@
+# Development Log (DEVLOG) — TokenTrim by Meterline
+
+> Companion summary to [`BUILD_LOG.md`](./BUILD_LOG.md), tracking engineering milestones across the 5 active build days (`2026-12-16` to `2026-12-20`) ahead of the Dec 21 deadline.
+
+- **Day 1 (`2026-12-16`) — Core Pricing & Deterministic Engine:** Initialized Next.js 15 + TypeScript + Tailwind v4 + Vitest + GitHub Actions CI. Verified 24 models across 7 providers (`PRICING_SOURCES.md`, `MODEL_TIERS.md`), implemented the non-double-counting 5-lever cost engine (`src/lib/engine/costEngine.ts`) and Zod intake schema, and landed 12 passing tests.
+- **Day 2 (`2026-12-17`) — Bounded AI Intake & Workload Builder:** Built `POST /api/intake` (`gemini-2.5-flash-lite`, 8s timeout, IP rate limiting, atomic Postgres `$5/day` spend cap), documented prompts (`PROMPTS.md`), built the `localStorage`-persisted multi-line editor with AI On/Off toggle and `Inferred` review badges, and reached 18 passing tests.
+- **Day 3 (`2026-12-18`) — Waterfall Results, Lead Capture, Email & Shareable OG Reports:** Added SVG Waterfall chart, `POST /api/reports` with server-side recalculation, Supabase Postgres storage, Resend transactional email, PII-stripped `/r/[id]` pages, and `1200x630` dynamic `next/og` PNG cards (22 passing tests).
+- **Day 4 (`2026-12-19`) — Entrepreneurial Docs, Landing Copy & Retrospective:** Authored `GTM.md`, `UNIT_ECONOMICS.md`, `METRICS.md`, `LANDING_COPY.md`, `CUSTOMER_CONVERSATIONS.md`, `RETRO.md`, and `README.md`, and wired landing copy, FAQ, and WCAG AA contrast fixes into the UI.
+- **Day 5 (`2026-12-20`) — Production Deploy, Live Fixes, Redesign & Demo:** Deployed live to `https://tokentrim-meterline.netlify.app`, fixed multi-line Gemini omitted-zero schema edge cases (23 passing tests), shipped the Apple Intelligence light/dark redesign with 4-edge dark perimeter glow and `/pricing`, `/about`, and `/legal` pages, verified mobile Lighthouse (`98 / 100 / 100 / 100`), synced the demo video (`https://youtu.be/GcQnR4e-PFI`), and finalized `BUILD_LOG.md`.
+- **Day 6 (`2026-12-21`) — Submission Day:** `Hours worked: 0` (build, live deploy, and demo completed ahead of deadline on Day 5).

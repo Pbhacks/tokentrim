@@ -80,27 +80,27 @@
 - Run mobile Lighthouse audit on the live URL (`Performance >= 85`, `Accessibility >= 90`, `Best Practices >= 90`), capture 3+ screenshots, record/link demo walkthrough in `README.md`, and run final CI checks.
 
 ## Day 5 — 2026-12-20
-**Hours worked:** 3.5
+**Hours worked:** 5.5
 **Shipped today:**
-- Added `src/app/icon.svg`, guarded `/api/intake` against deducting daily spend when no LLM key is configured, and added `force-dynamic` + mobile header wrap fixes (`sm:hidden` compact label) in `src/app/r/[id]/page.tsx`.
-- Configured `netlify.toml` and deployed live to production at `https://tokentrim-meterline.netlify.app` with all server-side environment variables imported cleanly.
-- Verified live production endpoints end-to-end (`GET /`, `POST /api/intake`, `POST /api/reports` with Supabase persistence + Resend email, `GET /r/8YENOwA3Afs` PII-stripped, `GET /r/8YENOwA3Afs/opengraph-image` 48,908-byte PNG).
-- Ran mobile Lighthouse on the live URL (`Performance: 97`, `Accessibility: 100`, `Best Practices: 100`, `SEO: 100`) after fixing button contrast (`bg-emerald-600` -> `bg-emerald-800` caught on the first audit pass at 96 Accessibility).
-- Captured 4 live screenshots into `docs/screenshots/` and updated `README.md` with live links, Lighthouse metrics, screenshots, and the final demo walkthrough video (`https://youtu.be/GcQnR4e-PFI`).
+- Added `src/app/icon.svg`, guarded `/api/intake` against deducting daily spend when no LLM key is configured, and fixed `force-dynamic` + mobile header wrapping in `src/app/r/[id]/page.tsx`.
+- Configured `netlify.toml` and deployed live to `https://tokentrim-meterline.netlify.app` with all server-side env vars and verified live `/api/intake`, `/api/reports`, `/r/8YENOwA3Afs`, and `/r/8YENOwA3Afs/opengraph-image`.
+- Caught and fixed a live multi-line Gemini intake schema failure (`repeatedPrefixShare`/`batchableShare` omitted defaults and `"provider:"` prefix stripping in `src/lib/intake/schema.ts`, bringing suite to 23/23 tests).
+- Redesigned UI to an Apple Intelligence Light/Dark aesthetic with a 4-edge breathing blue perimeter glow in dark mode (`src/components/DarkEdgeGlow.tsx`), fixed Windows dark-mode `<select>`/`<option>` contrast (`color-scheme: dark` + `dark:focus:bg-[#1a1a22]`), and added `/pricing`, `/about`, and `/legal` pages.
+- Re-ran mobile Lighthouse on the final live site (`Performance: 98`, `Accessibility: 100`, `Best Practices: 100`, `SEO: 100`), captured 5 live screenshots into `docs/screenshots/`, synced the walkthrough video (`https://youtu.be/GcQnR4e-PFI`), and finalized `README.md` + `DEVLOG.md`.
 
 **Learned:**
-- Running Lighthouse against the actual deployed URL immediately caught a `3.65:1` white-on-`bg-emerald-600` contrast failure on the primary submit button; bumping to `bg-emerald-800` pushed Accessibility from `96` to `100`.
-- Checking `/api/intake` and `/r/[id]/opengraph-image` on live serverless hosting confirmed Next.js `next/og` Node runtime and Supabase Transaction Pooler work smoothly under `@netlify/plugin-nextjs`.
+- Running Lighthouse against the actual deployed URL caught a `3.65:1` white-on-`bg-emerald-600` contrast failure, while live dark-mode testing revealed Windows Chromium renders native `<option>` menus white-on-white unless `color-scheme: dark` and explicit `<option>` colors are set.
+- Live multi-line testing on `/api/intake` exposed omitted `0`-value JSON keys from Gemini (`batchableShare`/`repeatedPrefixShare`) that mock unit tests hadn't triggered.
 
 **Stuck on:**
-- Needed to ensure 360px mobile screenshots used true mobile emulation rather than desktop Chrome minimum window width; verified true 360px mobile layout cleanly with zero horizontal overflow.
+- None remaining; all functional flows, dark/light themes, DB persistence, Resend emails, and CI checks are verified live.
 
 **Tomorrow:**
-- Final submission via the Google Form (plus recording/linking the walkthrough demo video in `README.md`).
+- Submit the final Round 1 Google Form ahead of the Dec 21 deadline.
 
 ## Day 6 — 2026-12-21
 **Hours worked:** 0
-**Shipped today:** Build and live deployment completed on Day 5 (`2026-12-20`) ahead of the Dec 21 deadline; reserved for final Google Form submission and demo walkthrough recording only.
+**Shipped today:** Build, live deployment, and demo video completed on Day 5 (`2026-12-20`) ahead of the Dec 21 deadline; no code changes required on submission day.
 **Learned:** Pacing architecture, deterministic math, UI, backend/OG, and entrepreneurial docs across five focused daily increments kept CI green throughout.
 **Stuck on:** None.
 **Tomorrow:** Final Round 1 submission complete.
