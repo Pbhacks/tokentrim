@@ -86,7 +86,7 @@
 - Configured `netlify.toml` and deployed live to production at `https://tokentrim-meterline.netlify.app` with all server-side environment variables imported cleanly.
 - Verified live production endpoints end-to-end (`GET /`, `POST /api/intake`, `POST /api/reports` with Supabase persistence + Resend email, `GET /r/8YENOwA3Afs` PII-stripped, `GET /r/8YENOwA3Afs/opengraph-image` 48,908-byte PNG).
 - Ran mobile Lighthouse on the live URL (`Performance: 97`, `Accessibility: 100`, `Best Practices: 100`, `SEO: 100`) after fixing button contrast (`bg-emerald-600` -> `bg-emerald-800` caught on the first audit pass at 96 Accessibility).
-- Captured 4 live screenshots into `docs/screenshots/` and updated `README.md` with live links, Lighthouse metrics, and screenshots.
+- Captured 4 live screenshots into `docs/screenshots/` and updated `README.md` with live links, Lighthouse metrics, screenshots, and the final demo walkthrough video (`https://youtu.be/GcQnR4e-PFI`).
 
 **Learned:**
 - Running Lighthouse against the actual deployed URL immediately caught a `3.65:1` white-on-`bg-emerald-600` contrast failure on the primary submit button; bumping to `bg-emerald-800` pushed Accessibility from `96` to `100`.

@@ -17,7 +17,7 @@ Measured via Lighthouse mobile emulation against `https://tokentrim-meterline.ne
 
 ## Screenshots & Demo Video
 
-- **Demo Video Link:** _[Add 60–90s Loom / screen walkthrough URL before submitting Google Form]_
+- **Demo Video Link:** https://youtu.be/GcQnR4e-PFI
 
 ### Plain-English Intake & Multi-Line Workload Builder
 ![TokenTrim Intake and Workload Builder](docs/screenshots/01-intake-and-builder.png)
