@@ -15,13 +15,13 @@ describe("Intake Prompt & LLM Client Fallback", () => {
 
   it("embeds all 7 providers and allowed task/quality enums in system prompt", () => {
     const prompt = buildIntakeSystemPrompt();
-    expect(prompt).toContain("openai:gpt-5");
-    expect(prompt).toContain("anthropic:claude-opus-5-5");
-    expect(prompt).toContain("google:gemini-3.1-pro");
-    expect(prompt).toContain("mistral:mistral-large-4");
-    expect(prompt).toContain("deepseek:deepseek-v4-pro");
-    expect(prompt).toContain("groq:llama-3.3-70b-versatile");
-    expect(prompt).toContain("together:together-llama-3.3-70b");
+    expect(prompt).toContain('provider="openai" modelId="gpt-5"');
+    expect(prompt).toContain('provider="anthropic" modelId="claude-opus-5-5"');
+    expect(prompt).toContain('provider="google" modelId="gemini-3.1-pro"');
+    expect(prompt).toContain('provider="mistral" modelId="mistral-large-4"');
+    expect(prompt).toContain('provider="deepseek" modelId="deepseek-v4-pro"');
+    expect(prompt).toContain('provider="groq" modelId="llama-3.3-70b-versatile"');
+    expect(prompt).toContain('provider="together" modelId="together-llama-3.3-70b"');
     expect(prompt).toContain("inferredFields");
   });
 

@@ -47,18 +47,57 @@ export const WORKLOAD_FIELD_NAMES = [
 
 export type WorkloadFieldName = (typeof WORKLOAD_FIELD_NAMES)[number];
 
+const PROVIDER_ALIASES: Record<string, ProviderId> = {
+  openai: "openai",
+  gpt: "openai",
+  anthropic: "anthropic",
+  claude: "anthropic",
+  google: "google",
+  gemini: "google",
+  mistral: "mistral",
+  deepseek: "deepseek",
+  groq: "groq",
+  together: "together",
+  "together ai": "together",
+};
+
+const WORKLOAD_FIELD_SET = new Set<string>(WORKLOAD_FIELD_NAMES);
+
 export const ExtractedWorkloadLineSchema = z.object({
   label: z.string().trim().min(1).max(120),
-  provider: z.enum(PROVIDER_IDS),
+  provider: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .transform((v) => PROVIDER_ALIASES[v] ?? v)
+    .pipe(z.enum(PROVIDER_IDS)),
   modelId: z.string().trim().min(1).max(80),
   requestsPerMonth: z.number().finite().min(1).max(1_000_000_000),
   avgInputTokens: z.number().finite().min(1).max(2_000_000),
   avgOutputTokens: z.number().finite().min(1).max(500_000),
   taskType: z.enum(TASK_TYPES),
   qualityRequirement: z.enum(QUALITY_REQUIREMENTS),
-  repeatedPrefixShare: z.number().finite().min(0).max(1),
-  batchableShare: z.number().finite().min(0).max(1),
-  inferredFields: z.array(z.enum(WORKLOAD_FIELD_NAMES)).default([]),
+  repeatedPrefixShare: z
+    .number()
+    .finite()
+    .min(0)
+    .max(1)
+    .optional()
+    .default(0),
+  batchableShare: z
+    .number()
+    .finite()
+    .min(0)
+    .max(1)
+    .optional()
+    .default(0),
+  inferredFields: z
+    .array(z.string())
+    .optional()
+    .default([])
+    .transform((arr) =>
+      arr.filter((f): f is WorkloadFieldName => WORKLOAD_FIELD_SET.has(f))
+    ),
 });
 
 export const IntakeExtractionResponseSchema = z.object({
@@ -158,7 +197,12 @@ export function validateAndNormalizeIntakeOutput(
 
   for (let i = 0; i < parsed.data.lines.length; i++) {
     const line = parsed.data.lines[i];
-    const resolvedModelId = MODEL_ALIASES[line.modelId.toLowerCase()] ?? line.modelId;
+    // Strip optional "provider:" prefix if the model copied "openai:gpt-4o" from the prompt
+    const rawModelId = line.modelId.includes(":")
+      ? line.modelId.split(":").slice(1).join(":")
+      : line.modelId;
+    const resolvedModelId =
+      MODEL_ALIASES[rawModelId.toLowerCase()] ?? rawModelId;
     let catalogModel = getModelById(resolvedModelId);
 
     const inferredSet = new Set<WorkloadFieldName>(line.inferredFields);

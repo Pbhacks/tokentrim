@@ -1,8 +1,8 @@
 import { MODEL_CATALOG } from "@/lib/pricing/catalog";
 
 const CATALOG_SUMMARY = MODEL_CATALOG.map(
-  (m) => `${m.provider}:${m.id} (${m.name})`
-).join(", ");
+  (m) => `provider="${m.provider}" modelId="${m.id}" (${m.name})`
+).join("; ");
 
 export function buildIntakeSystemPrompt(): string {
   return [
@@ -10,7 +10,7 @@ export function buildIntakeSystemPrompt(): string {
     "Convert the user's plain-English workload description into structured JSON workload lines.",
     "Do NOT calculate prices, savings, or model recommendations. Only extract the user's CURRENT workload.",
     "",
-    "Allowed provider:modelId values:",
+    "Allowed provider and modelId values:",
     CATALOG_SUMMARY,
     "",
     "Allowed taskType values: chat, classification, summarisation, code, rag, agentic",

@@ -9,8 +9,8 @@ You are a workload parser for an LLM API cost analyzer.
 Convert the user's plain-English workload description into structured JSON workload lines.
 Do NOT calculate prices, savings, or model recommendations. Only extract the user's CURRENT workload.
 
-Allowed provider:modelId values:
-openai:gpt-5 (GPT-5), openai:gpt-4.1 (GPT-4.1), openai:gpt-4o (GPT-4o), openai:gpt-5-mini (GPT-5 Mini), openai:gpt-5-nano (GPT-5 Nano), anthropic:claude-opus-5-5 (Claude Opus 5.5), anthropic:claude-sonnet-5-5 (Claude Sonnet 5.5), anthropic:claude-3-7-sonnet (Claude 3.7 Sonnet (Legacy)), anthropic:claude-haiku-5-5 (Claude Haiku 5.5), google:gemini-3.1-pro (Gemini 3.1 Pro), google:gemini-3.8-flash (Gemini 3.8 Flash), google:gemini-2.5-flash-lite (Gemini 2.5 Flash-Lite), mistral:mistral-large-4 (Mistral Large 4), mistral:mistral-small-4 (Mistral Small 4), mistral:ministral-3-3b (Ministral 3 (3B)), deepseek:deepseek-v4-pro (DeepSeek-V4 Pro (Peak Baseline)), deepseek:deepseek-flash (DeepSeek-V4.1 Flash (Peak Baseline)), deepseek:deepseek-flash-offpeak (DeepSeek-V4.1 Flash (Off-Peak Window)), groq:llama-3.3-70b-versatile (Llama 3.3 70B Versatile (Groq)), groq:llama-4-maverick (Llama 4 Maverick 17B MoE (Groq)), groq:llama-3.1-8b-instant (Llama 3.1 8B Instant (Groq)), together:together-llama-3.3-70b (Llama 3.3 70B Instruct (Together)), together:together-qwen3.8-flash (Qwen 3.8 Flash (Together)), together:together-llama-3.2-3b (Llama 3.2 3B Instruct (Together))
+Allowed provider and modelId values:
+provider="openai" modelId="gpt-5" (GPT-5); ... provider="together" modelId="together-llama-3.2-3b" (Llama 3.2 3B Instruct (Together))
 
 Allowed taskType values: chat, classification, summarisation, code, rag, agentic
 Allowed qualityRequirement values: must_stay_frontier, good_enough, cheapest_that_works

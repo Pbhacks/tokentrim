@@ -18,7 +18,7 @@ To run the full CI check suite (lint, type-check, tests, production build):
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-## Test Inventory (22 Tests)
+## Test Inventory (23 Tests)
 
 ### 1. Cost Engine Suite — `src/lib/engine/__tests__/costEngine.test.ts` (8 tests)
 
@@ -49,6 +49,8 @@ npm run lint && npm run typecheck && npm test && npm run build
     Verifies plain conversational prose from a failing LLM returns `{ success: false }` so the UI triggers manual fallback.
 12. **`rejects JSON violating schema bounds (negative tokens, empty lines, invalid taskType)`**
     Verifies Zod rejects out-of-range numbers (`requestsPerMonth: -500`, `repeatedPrefixShare: 1.5`) and unknown task enums.
+12b. **`normalizes provider-prefixed modelId and omitted optional share fields from LLM output`**
+    Confirms `"openai:gpt-4o"` prefixes are stripped, omitted `batchableShare`/`repeatedPrefixShare` default safely to `0`, and unrecognized `inferredFields` strings are filtered without breaking extraction.
 
 ### 3. Prompt & LLM Fallback Suite — `src/lib/intake/__tests__/llmClient.test.ts` (3 tests)
 

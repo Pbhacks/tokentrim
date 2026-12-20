@@ -113,4 +113,45 @@ describe("Plain-English Intake LLM Output Validation", () => {
       expect(result.error).toContain("schema validation");
     }
   });
+
+  it("normalizes provider-prefixed modelId and omitted optional share fields from LLM output", () => {
+    const geminiLikePayload = {
+      lines: [
+        {
+          label: "Support Bot",
+          provider: "OpenAI",
+          modelId: "openai:gpt-4o",
+          requestsPerMonth: 40000,
+          avgInputTokens: 2200,
+          avgOutputTokens: 350,
+          taskType: "chat",
+          qualityRequirement: "good_enough",
+          repeatedPrefixShare: 0.65,
+          inferredFields: ["modelId", "unknown_extra_tag"],
+        },
+        {
+          label: "RAG Lookup",
+          provider: "gemini",
+          modelId: "google:gemini-3.1-pro",
+          requestsPerMonth: 120000,
+          avgInputTokens: 1000,
+          avgOutputTokens: 150,
+          taskType: "rag",
+          qualityRequirement: "good_enough",
+          inferredFields: ["avgInputTokens"],
+        },
+      ],
+    };
+
+    const result = validateAndNormalizeIntakeOutput(geminiLikePayload);
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.lines[0].modelId).toBe("gpt-4o");
+      expect(result.lines[0].batchableShare).toBe(0);
+      expect(result.lines[0].inferredFields).toEqual(["modelId"]);
+      expect(result.lines[1].provider).toBe("google");
+      expect(result.lines[1].modelId).toBe("gemini-3.1-pro");
+      expect(result.lines[1].repeatedPrefixShare).toBe(0);
+    }
+  });
 });
