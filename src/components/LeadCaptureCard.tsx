@@ -100,40 +100,43 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
 
   if (savedResult) {
     return (
-      <div className="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-6 space-y-4">
+      <div className="space-y-4 rounded-3xl border border-emerald-300 bg-emerald-50/80 p-6 dark:border-emerald-500/30 dark:bg-emerald-950/30">
         <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-800 text-white">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-800 text-white">
             <Check className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
               Report saved &amp; shareable link ready
             </h3>
-            <p className="mt-1 text-sm text-slate-700">
+            <p className="mt-1 text-sm text-[#424245] dark:text-slate-300">
               {savedResult.emailSent
                 ? `We emailed your report link to ${email}.`
                 : savedResult.emailNote ??
                   "Your public report link is active below."}
             </p>
-            <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-600">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-[#424245] dark:text-[#a1a1a6]">
+              <ShieldCheck
+                className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
+                aria-hidden="true"
+              />
               Your email and company name are stripped from the public URL.
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-200 bg-white p-2.5">
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-emerald-200 bg-white p-2.5 dark:border-white/10 dark:bg-[#111116]">
           <input
             type="text"
             readOnly
             aria-label="Shareable public report URL"
             value={savedResult.shareUrl}
-            className="min-w-[200px] flex-1 bg-transparent px-2 font-mono text-xs text-slate-800 focus:outline-none"
+            className="min-w-[200px] flex-1 bg-transparent px-2 font-mono text-xs text-[#1d1d1f] focus:outline-none dark:text-[#f5f5f7]"
           />
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
+            className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#f5f5f7] px-3.5 py-1.5 text-xs font-semibold text-[#1d1d1f] hover:bg-black/5 dark:border-white/15 dark:bg-white/10 dark:text-[#f5f5f7]"
           >
             {copied ? (
               <>
@@ -149,7 +152,7 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
           </button>
           <Link
             href={savedResult.publicPath}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#1d1d1f] px-4 py-1.5 text-xs font-semibold text-white hover:bg-black dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
           >
             Open Public Report
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -162,11 +165,11 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-slate-200 bg-slate-900 p-6 text-white sm:p-7"
+      className="rounded-3xl border border-black/10 bg-[#1d1d1f] p-6 text-white sm:p-7 dark:border-white/15 dark:bg-[#16161d]"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-xl">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/20 px-3 py-1 text-xs font-semibold text-sky-300">
             {isHighSavings ? (
               <>
                 <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -184,7 +187,7 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
               </>
             )}
           </div>
-          <h3 className="mt-3 text-lg font-bold text-white">
+          <h3 className="mt-3 text-lg font-semibold text-white">
             {isHighSavings
               ? "Save your report & book a 15-min Meterline capacity review"
               : isAlreadyEfficient
@@ -194,7 +197,7 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
           <p className="mt-1 text-sm text-slate-300">
             {isHighSavings
               ? "Get a shareable link for your engineering team (email and company name stripped) plus priority onboarding for Meterline's 20% committed capacity discount."
-              : "Receive a clean public link with a dynamic Open Graph preview card for Slack, X, or internal docs—your email and company stay private."}
+              : "Receive a clean public link with a dynamic Open Graph preview card for Slack, X, or internal docs. Your email and company stay private."}
           </p>
         </div>
       </div>
@@ -229,7 +232,7 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none"
+            className="mt-1.5 w-full rounded-2xl border border-white/15 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
           />
         </div>
 
@@ -247,7 +250,7 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             placeholder="Acme AI"
-            className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none"
+            className="mt-1.5 w-full rounded-2xl border border-white/15 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
           />
         </div>
 
@@ -265,7 +268,7 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
             value={role}
             onChange={(e) => setRole(e.target.value)}
             placeholder="CTO / Staff Engineer"
-            className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none"
+            className="mt-1.5 w-full rounded-2xl border border-white/15 bg-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
           />
         </div>
 
@@ -280,7 +283,7 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
             id="lead-spend-band"
             value={spendBand}
             onChange={(e) => setSpendBand(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none"
+            className="mt-1.5 w-full rounded-2xl border border-white/15 bg-[#111116] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
           >
             <option value="">Select band...</option>
             {SPEND_BANDS.map((band) => (
@@ -292,13 +295,13 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-        <label className="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+        <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
           <input
             type="checkbox"
             checked={priceDropAlerts}
             onChange={(e) => setPriceDropAlerts(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-600 bg-slate-800 accent-emerald-500"
+            className="h-4 w-4 rounded border-slate-600 bg-slate-800 accent-sky-400"
           />
           Notify me when providers drop token prices for my stack
         </label>
@@ -306,7 +309,7 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting
             ? "Saving..."

@@ -10,7 +10,7 @@
 
 Measured via Lighthouse mobile emulation against `https://tokentrim-meterline.netlify.app` on `2026-12-20`:
 
-- **Performance:** `97 / 100` (requirement: `>= 85`)
+- **Performance:** `100 / 100` (requirement: `>= 85`)
 - **Accessibility:** `100 / 100` (requirement: `>= 90`)
 - **Best Practices:** `100 / 100` (requirement: `>= 90`)
 - **SEO:** `100 / 100`
@@ -21,6 +21,9 @@ Measured via Lighthouse mobile emulation against `https://tokentrim-meterline.ne
 
 ### Plain-English Intake & Multi-Line Workload Builder
 ![TokenTrim Intake and Workload Builder](docs/screenshots/01-intake-and-builder.png)
+
+### Dark Mode with Ambient Four-Edge Perimeter Glow & Inferred Review Badges
+![TokenTrim Dark Mode with Perimeter Edge Glow](docs/screenshots/05-dark-mode-edge-glow.png)
 
 ### Optimization Results, Waterfall Chart & Top-3 Options (`/r/8YENOwA3Afs`)
 ![TokenTrim Optimization Results and Waterfall Chart](docs/screenshots/02-public-report.png)

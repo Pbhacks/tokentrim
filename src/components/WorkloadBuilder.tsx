@@ -101,7 +101,6 @@ export function WorkloadBuilder() {
   const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
   const [report, setReport] = useState<OptimizationReport | null>(null);
 
-  // Hydrate from localStorage safely after mount
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -133,7 +132,6 @@ export function WorkloadBuilder() {
     }
   }, []);
 
-  // Persist form state across page reloads
   useEffect(() => {
     if (!hydrated) return;
     const draft: PersistedDraft = {
@@ -284,20 +282,23 @@ export function WorkloadBuilder() {
       {/* Plain-English Intake Panel */}
       <section
         aria-labelledby="intake-heading"
-        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+        className="rounded-3xl border border-black/[0.06] bg-white p-6 shadow-xs sm:p-8 dark:border-white/10 dark:bg-[#111116]"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2
               id="intake-heading"
-              className="flex items-center gap-2 text-lg font-semibold text-slate-900"
+              className="flex items-center gap-2 text-lg font-semibold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]"
             >
-              <Sparkles className="h-5 w-5 text-indigo-600" aria-hidden="true" />
+              <Sparkles
+                className="h-5 w-5 text-[#0071e3] dark:text-sky-400"
+                aria-hidden="true"
+              />
               Describe your workload in plain English
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Skip estimating tokens by hand—our intake parser fills the form
-              for you to review before any math runs.
+            <p className="mt-1 text-sm text-[#6e6e73] dark:text-[#a1a1a6]">
+              Skip estimating tokens by hand. Our intake parser fills the form
+              for your review before any math runs.
             </p>
           </div>
 
@@ -311,13 +312,15 @@ export function WorkloadBuilder() {
             }}
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
               aiEnabled
-                ? "border-indigo-200 bg-indigo-50 text-indigo-700"
-                : "border-slate-300 bg-slate-100 text-slate-700"
+                ? "border-[#0071e3]/25 bg-[#0071e3]/10 text-[#0066cc] dark:border-sky-400/30 dark:bg-sky-500/15 dark:text-sky-300"
+                : "border-black/15 bg-[#f5f5f7] text-[#424245] dark:border-white/15 dark:bg-white/10 dark:text-[#a1a1a6]"
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                aiEnabled ? "bg-indigo-600" : "bg-slate-400"
+                aiEnabled
+                  ? "bg-[#0071e3] dark:bg-sky-400"
+                  : "bg-slate-400 dark:bg-slate-500"
               }`}
             />
             {aiEnabled ? "AI Intake: On" : "AI Intake: Off (Manual Mode)"}
@@ -336,12 +339,12 @@ export function WorkloadBuilder() {
               value={plainEnglish}
               onChange={(e) => setPlainEnglish(e.target.value)}
               placeholder='e.g. "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."'
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/70 px-4 py-3 text-sm text-[#1d1d1f] placeholder:text-[#6e6e73] focus:border-[#0071e3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 dark:border-white/15 dark:bg-white/[0.04] dark:text-[#f5f5f7] dark:placeholder:text-[#86868b] dark:focus:border-sky-400 dark:focus:bg-[#16161d] dark:focus:ring-sky-400/20"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-medium text-slate-600">
+                <span className="text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6]">
                   Try an example:
                 </span>
                 {SAMPLE_PROMPTS.map((sample) => (
@@ -352,7 +355,7 @@ export function WorkloadBuilder() {
                       setPlainEnglish(sample.text);
                       setFallbackNotice(null);
                     }}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-100"
+                    className="rounded-full border border-black/10 bg-[#f5f5f7] px-3 py-1 text-xs font-medium text-[#1d1d1f] transition hover:bg-black/[0.06] dark:border-white/15 dark:bg-white/[0.06] dark:text-[#f5f5f7] dark:hover:bg-white/10"
                   >
                     {sample.title}
                   </button>
@@ -360,14 +363,14 @@ export function WorkloadBuilder() {
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-slate-600">
+                <span className="font-mono text-xs text-[#6e6e73] dark:text-[#a1a1a6]">
                   {plainEnglish.length}/{MAX_INTAKE_DESCRIPTION_LENGTH}
                 </span>
                 <button
                   type="button"
                   disabled={isExtracting}
                   onClick={handleExtract}
-                  className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1d1d1f] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-60 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
                 >
                   <Wand2 className="h-4 w-4" aria-hidden="true" />
                   {isExtracting ? "Extracting..." : "Extract Workload"}
@@ -376,7 +379,7 @@ export function WorkloadBuilder() {
             </div>
           </div>
         ) : (
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+          <div className="mt-4 rounded-2xl border border-black/10 bg-[#f5f5f7] px-4 py-3 text-sm text-[#424245] dark:border-white/10 dark:bg-white/[0.04] dark:text-[#a1a1a6]">
             AI intake is disabled. Enter or adjust your workload lines directly
             in the deterministic builder below.
           </div>
@@ -385,10 +388,10 @@ export function WorkloadBuilder() {
         {fallbackNotice && (
           <div
             role="alert"
-            className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+            className="mt-4 flex items-start gap-2.5 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-500/40 dark:bg-amber-950/40 dark:text-amber-200"
           >
             <AlertTriangle
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+              className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400"
               aria-hidden="true"
             />
             <span>{fallbackNotice}</span>
@@ -400,14 +403,14 @@ export function WorkloadBuilder() {
       {(pendingReview || totalInferredCount > 0) && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-950"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-950 dark:border-amber-500/40 dark:bg-amber-950/30 dark:text-amber-100"
         >
           <div className="space-y-0.5">
             <p className="font-semibold">
               Review extracted fields before calculating ({totalInferredCount}{" "}
               inferred {totalInferredCount === 1 ? "value" : "values"} marked)
             </p>
-            <p className="text-xs text-amber-800">
+            <p className="text-xs text-amber-900 dark:text-amber-200">
               {intakeNotes
                 ? intakeNotes
                 : "Fields with an Inferred badge were estimated from your description. Edit any field or confirm below, then click Calculate Savings."}
@@ -417,7 +420,7 @@ export function WorkloadBuilder() {
             <button
               type="button"
               onClick={confirmAllInferred}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-400 bg-white px-3.5 py-1.5 text-xs font-semibold text-amber-950 hover:bg-amber-100 dark:border-amber-400/50 dark:bg-amber-900/50 dark:text-amber-100 dark:hover:bg-amber-900"
             >
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               Mark All Reviewed
@@ -430,10 +433,10 @@ export function WorkloadBuilder() {
       <form onSubmit={handleCalculate} className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="text-lg font-semibold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">
               Workload Lines ({lines.length}/10)
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#6e6e73] dark:text-[#a1a1a6]">
               Changes persist automatically across page reloads.
             </p>
           </div>
@@ -441,7 +444,7 @@ export function WorkloadBuilder() {
             type="button"
             disabled={lines.length >= 10}
             onClick={addLine}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-[#1d1d1f] shadow-xs transition hover:bg-black/[0.04] disabled:opacity-50 dark:border-white/15 dark:bg-[#111116] dark:text-[#f5f5f7] dark:hover:bg-white/10"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Add Workload Line
@@ -462,11 +465,11 @@ export function WorkloadBuilder() {
             return (
               <fieldset
                 key={line.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+                className="rounded-3xl border border-black/[0.06] bg-white p-5 shadow-xs sm:p-6 dark:border-white/10 dark:bg-[#111116]"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                  <div className="flex flex-1 items-center gap-3 min-w-[220px]">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-mono text-xs font-bold text-white">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] pb-4 dark:border-white/10">
+                  <div className="flex min-w-[220px] flex-1 items-center gap-3">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1d1d1f] font-mono text-xs font-bold text-white dark:bg-white/15 dark:text-sky-300">
                       {index + 1}
                     </span>
                     <div className="flex-1">
@@ -482,7 +485,7 @@ export function WorkloadBuilder() {
                         onChange={(e) =>
                           updateLine(index, "label", e.target.value)
                         }
-                        className="w-full rounded-lg border border-transparent px-2 py-1 text-base font-semibold text-slate-900 hover:border-slate-200 focus:border-indigo-500 focus:outline-none"
+                        className="w-full rounded-xl border border-transparent bg-transparent px-2 py-1 text-base font-semibold text-[#1d1d1f] hover:border-black/10 focus:border-[#0071e3] focus:outline-none dark:text-[#f5f5f7] dark:hover:border-white/15 dark:focus:border-sky-400"
                       />
                     </div>
                     {isInferred("label") && <InferredBadge />}
@@ -493,7 +496,7 @@ export function WorkloadBuilder() {
                     disabled={lines.length <= 1}
                     onClick={() => removeLine(index)}
                     aria-label={`Remove ${line.label}`}
-                    className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-[#6e6e73] transition hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-40 dark:text-[#a1a1a6] dark:hover:bg-rose-950/50 dark:hover:text-rose-300"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     Remove
@@ -506,7 +509,7 @@ export function WorkloadBuilder() {
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor={`provider-${line.id}`}
-                        className="block text-xs font-semibold text-slate-700"
+                        className="block text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]"
                       >
                         Current Provider
                       </label>
@@ -522,7 +525,7 @@ export function WorkloadBuilder() {
                           e.target.value as ProviderId
                         )
                       }
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
                     >
                       {(Object.keys(PROVIDER_META) as ProviderId[]).map(
                         (pid) => (
@@ -539,7 +542,7 @@ export function WorkloadBuilder() {
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor={`model-${line.id}`}
-                        className="block text-xs font-semibold text-slate-700"
+                        className="block text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]"
                       >
                         Current Model
                       </label>
@@ -551,7 +554,7 @@ export function WorkloadBuilder() {
                       onChange={(e) =>
                         updateLine(index, "modelId", e.target.value)
                       }
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
                     >
                       {providerModels.map((m) => (
                         <option key={m.id} value={m.id}>
@@ -559,7 +562,7 @@ export function WorkloadBuilder() {
                         </option>
                       ))}
                     </select>
-                    <p className="mt-1 text-[11px] text-slate-600">
+                    <p className="mt-1 text-[11px] text-[#6e6e73] dark:text-[#a1a1a6]">
                       ${activeModel.inputPer1M}/1M in · $
                       {activeModel.outputPer1M}/1M out
                       {activeModel.cacheReadPer1M !== null
@@ -573,7 +576,7 @@ export function WorkloadBuilder() {
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor={`requests-${line.id}`}
-                        className="block text-xs font-semibold text-slate-700"
+                        className="block text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]"
                       >
                         Requests / Month
                       </label>
@@ -593,7 +596,7 @@ export function WorkloadBuilder() {
                           Math.max(1, Number(e.target.value) || 0)
                         )
                       }
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm text-slate-900 tabular-nums focus:border-indigo-500 focus:outline-none"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 font-mono text-sm text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
                     />
                   </div>
 
@@ -602,7 +605,7 @@ export function WorkloadBuilder() {
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor={`in-tok-${line.id}`}
-                        className="block text-xs font-semibold text-slate-700"
+                        className="block text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]"
                       >
                         Avg Input Tokens / Req
                       </label>
@@ -622,7 +625,7 @@ export function WorkloadBuilder() {
                           Math.max(1, Number(e.target.value) || 0)
                         )
                       }
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm text-slate-900 tabular-nums focus:border-indigo-500 focus:outline-none"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 font-mono text-sm text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
                     />
                   </div>
 
@@ -631,7 +634,7 @@ export function WorkloadBuilder() {
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor={`out-tok-${line.id}`}
-                        className="block text-xs font-semibold text-slate-700"
+                        className="block text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]"
                       >
                         Avg Output Tokens / Req
                       </label>
@@ -651,7 +654,7 @@ export function WorkloadBuilder() {
                           Math.max(1, Number(e.target.value) || 0)
                         )
                       }
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-sm text-slate-900 tabular-nums focus:border-indigo-500 focus:outline-none"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 font-mono text-sm text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
                     />
                   </div>
 
@@ -660,7 +663,7 @@ export function WorkloadBuilder() {
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor={`task-${line.id}`}
-                        className="block text-xs font-semibold text-slate-700"
+                        className="block text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]"
                       >
                         Task Type
                       </label>
@@ -676,7 +679,7 @@ export function WorkloadBuilder() {
                           e.target.value as TaskType
                         )
                       }
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
                     >
                       {(Object.keys(TASK_LABELS) as TaskType[]).map((t) => (
                         <option key={t} value={t}>
@@ -691,7 +694,7 @@ export function WorkloadBuilder() {
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor={`quality-${line.id}`}
-                        className="block text-xs font-semibold text-slate-700"
+                        className="block text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]"
                       >
                         Quality Requirement
                       </label>
@@ -707,7 +710,7 @@ export function WorkloadBuilder() {
                           e.target.value as QualityRequirement
                         )
                       }
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
                     >
                       <option value="must_stay_frontier">
                         Must stay frontier
@@ -724,7 +727,7 @@ export function WorkloadBuilder() {
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor={`prefix-${line.id}`}
-                        className="block text-xs font-semibold text-slate-700"
+                        className="block text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]"
                       >
                         Repeated Prefix Share:{" "}
                         <span className="font-mono">
@@ -747,9 +750,9 @@ export function WorkloadBuilder() {
                           Number(e.target.value) / 100
                         )
                       }
-                      className="mt-3 w-full accent-indigo-600"
+                      className="mt-3 w-full accent-[#0071e3] dark:accent-sky-400"
                     />
-                    <p className="mt-1 text-[11px] text-slate-600">
+                    <p className="mt-1 text-[11px] text-[#6e6e73] dark:text-[#a1a1a6]">
                       ~{prefixTokens.toLocaleString()} static tokens/req (system
                       prompt / context)
                     </p>
@@ -760,7 +763,7 @@ export function WorkloadBuilder() {
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor={`batch-${line.id}`}
-                        className="block text-xs font-semibold text-slate-700"
+                        className="block text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]"
                       >
                         24h Batch-Tolerant:{" "}
                         <span className="font-mono">
@@ -783,9 +786,9 @@ export function WorkloadBuilder() {
                           Number(e.target.value) / 100
                         )
                       }
-                      className="mt-3 w-full accent-emerald-600"
+                      className="mt-3 w-full accent-[#0071e3] dark:accent-sky-400"
                     />
-                    <p className="mt-1 text-[11px] text-slate-600">
+                    <p className="mt-1 text-[11px] text-[#6e6e73] dark:text-[#a1a1a6]">
                       Traffic that can wait up to 24h for Batch API pricing
                     </p>
                   </div>
@@ -795,14 +798,14 @@ export function WorkloadBuilder() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-6 py-4 shadow-sm">
-          <p className="text-xs text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-black/[0.06] bg-white px-6 py-4 shadow-xs dark:border-white/10 dark:bg-[#111116]">
+          <p className="text-xs text-[#6e6e73] dark:text-[#a1a1a6]">
             100% deterministic TypeScript calculation. No AI touches pricing or
             savings math.
           </p>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0066cc] px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0055aa] focus:outline-none focus:ring-2 focus:ring-[#0066cc] focus:ring-offset-2 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
           >
             Calculate Savings →
           </button>
@@ -816,7 +819,7 @@ export function WorkloadBuilder() {
 
 function InferredBadge() {
   return (
-    <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-900">
+    <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-900 dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-200">
       Inferred
     </span>
   );

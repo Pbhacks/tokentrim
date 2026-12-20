@@ -1,21 +1,92 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --bg-page: #f8fafc;
+  --bg-page: #f5f5f7;
   --bg-card: #ffffff;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --border-subtle: #e2e8f0;
-  --accent-emerald: #059669;
-  --accent-indigo: #4f46e5;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --apple-blue: #0071e3;
+}
+
+.dark {
+  --bg-page: #050507;
+  --bg-card: #111116;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --apple-blue: #0a84ff;
 }
 
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Apple Intelligence inspired subtle text gradient */
+.apple-intel-gradient {
+  background: linear-gradient(
+    90deg,
+    #0071e3 0%,
+    #6366f1 36%,
+    #c026d3 68%,
+    #f97316 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .apple-intel-gradient {
+  background: linear-gradient(
+    90deg,
+    #38bdf8 0%,
+    #60a5fa 38%,
+    #a78bfa 70%,
+    #f472b6 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Four-edge blue perimeter light that fades and brightens occasionally in dark mode */
+@keyframes edgeBlueBreathe {
+  0% {
+    opacity: 0.12;
+  }
+  22% {
+    opacity: 0.22;
+  }
+  42% {
+    opacity: 0.92;
+  }
+  58% {
+    opacity: 0.35;
+  }
+  78% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.12;
+  }
+}
+
+.dark-edge-glow {
+  animation: edgeBlueBreathe 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark-edge-glow {
+    animation: none;
+    opacity: 0.55;
+  }
 }
