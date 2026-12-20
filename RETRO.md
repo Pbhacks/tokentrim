@@ -20,7 +20,7 @@ An early prompt broke on the classic multi-job input:
 
 In v1, two things went wrong. First, without explicit catalog grounding or alias normalization, the LLM emitted `"gpt-4-class"` or `"gpt-4-0613"`, which failed strict lookup and fell back to `gpt-5`—mispricing a legacy GPT-4o workload by 2x on input tokens. Second, the model inferred `avgOutputTokens: 500` for *both* the support bot and the ticket tagger, inflating projected output costs for 50-token classification tags by 10x.
 
-To fix both without bloating latency, I embedded the exact `provider:modelId` catalog list directly in `buildIntakeSystemPrompt()`, added task-anchored token estimation rules (`chat -> avgOutputTokens: 350`, `classification/tagging -> 50`, `long system prompt -> avgInputTokens: 2200, repeatedPrefixShare: 0.65`, `nightly -> batchableShare: 1.0`), enforced an explicit `inferredFields` array so guessed numbers show amber `"Inferred"` badges before calculation, and added a deterministic `MODEL_ALIASES` map in `src/lib/intake/schema.ts` covering `"gpt-4-class"` -> `"gpt-4o"`.
+To fix both without bloating latency, I embedded the exact `provider` and `modelId` catalog list directly in `buildIntakeSystemPrompt()`, added task-anchored token estimation rules (`chat -> avgOutputTokens: 350`, `classification/tagging -> 50`, `long system prompt -> avgInputTokens: 2200, repeatedPrefixShare: 0.65`, `nightly -> batchableShare: 1.0`), enforced an explicit `inferredFields` array so guessed numbers show amber `"Inferred"` badges before calculation, and hardened `src/lib/intake/schema.ts` with a deterministic `MODEL_ALIASES` map, `"provider:"` prefix stripping, and `.default(0)` fallbacks when the model omits zero-value shares.
 
 ## 4. How You Used AI Coding Tools
 
@@ -33,7 +33,7 @@ Two specific times AI output was wrong and I caught it via live smoke tests: fir
 ## 5. Self-Rating (1–10)
 
 - **Discipline (8/10):** Commits and `BUILD_LOG.md` entries span 5 consecutive calendar days (`2026-12-16` to `2026-12-20`) with green CI on every push, though direct 1-on-1 customer outreach was substituted with verified public developer field studies due to reach constraints.
-- **Code quality (9/10):** Strict TypeScript across engine, Zod schemas, DB repository, and API routes, backed by 22 automated tests proving zero double-counting, schema fallback safety, and PII isolation.
+- **Code quality (9/10):** Strict TypeScript across engine, Zod schemas, DB repository, and API routes, backed by 23 automated tests proving zero double-counting, schema fallback safety, and PII isolation.
 - **Design sense (8/10):** Crisp financial typography with tabular numerals, high-contrast WCAG-compliant surfaces, a custom lightweight SVG waterfall chart, and clean `1200x630` dynamic OG cards built without prebuilt dashboard templates.
 - **Problem-solving (9/10):** Diagnosed and resolved real integration failures quickly—including the Gemini `AQ.` endpoint mismatch, Satori flex-node crash on OG image generation, and server-side report recalculation hardening.
 - **Product thinking (8/10):** Kept the LLM strictly bounded to intake with an explicit human review step, surfaced honest `<$50/mo` no-savings messaging alongside `>$1,000/mo` Meterline calls, and grounded GTM and unit economics in concrete funnel math.
