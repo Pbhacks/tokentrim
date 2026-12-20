@@ -78,3 +78,29 @@
 **Tomorrow:**
 - Deploy live to Vercel with production environment variables (`GEMINI_API_KEY`, `DATABASE_URL`, `RESEND_API_KEY`, `NEXT_PUBLIC_APP_URL`).
 - Run mobile Lighthouse audit on the live URL (`Performance >= 85`, `Accessibility >= 90`, `Best Practices >= 90`), capture 3+ screenshots, record/link demo walkthrough in `README.md`, and run final CI checks.
+
+## Day 5 — 2026-12-20
+**Hours worked:** 3.5
+**Shipped today:**
+- Added `src/app/icon.svg`, guarded `/api/intake` against deducting daily spend when no LLM key is configured, and added `force-dynamic` + mobile header wrap fixes (`sm:hidden` compact label) in `src/app/r/[id]/page.tsx`.
+- Configured `netlify.toml` and deployed live to production at `https://tokentrim-meterline.netlify.app` with all server-side environment variables imported cleanly.
+- Verified live production endpoints end-to-end (`GET /`, `POST /api/intake`, `POST /api/reports` with Supabase persistence + Resend email, `GET /r/8YENOwA3Afs` PII-stripped, `GET /r/8YENOwA3Afs/opengraph-image` 48,908-byte PNG).
+- Ran mobile Lighthouse on the live URL (`Performance: 97`, `Accessibility: 100`, `Best Practices: 100`, `SEO: 100`) after fixing button contrast (`bg-emerald-600` -> `bg-emerald-800` caught on the first audit pass at 96 Accessibility).
+- Captured 4 live screenshots into `docs/screenshots/` and updated `README.md` with live links, Lighthouse metrics, and screenshots.
+
+**Learned:**
+- Running Lighthouse against the actual deployed URL immediately caught a `3.65:1` white-on-`bg-emerald-600` contrast failure on the primary submit button; bumping to `bg-emerald-800` pushed Accessibility from `96` to `100`.
+- Checking `/api/intake` and `/r/[id]/opengraph-image` on live serverless hosting confirmed Next.js `next/og` Node runtime and Supabase Transaction Pooler work smoothly under `@netlify/plugin-nextjs`.
+
+**Stuck on:**
+- Needed to ensure 360px mobile screenshots used true mobile emulation rather than desktop Chrome minimum window width; verified true 360px mobile layout cleanly with zero horizontal overflow.
+
+**Tomorrow:**
+- Final submission via the Google Form (plus recording/linking the walkthrough demo video in `README.md`).
+
+## Day 6 — 2026-12-21
+**Hours worked:** 0
+**Shipped today:** Build and live deployment completed on Day 5 (`2026-12-20`) ahead of the Dec 21 deadline; reserved for final Google Form submission and demo walkthrough recording only.
+**Learned:** Pacing architecture, deterministic math, UI, backend/OG, and entrepreneurial docs across five focused daily increments kept CI green throughout.
+**Stuck on:** None.
+**Tomorrow:** Final Round 1 submission complete.

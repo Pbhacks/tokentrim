@@ -2,12 +2,34 @@
 
 **TokenTrim** is a free LLM API cost-optimization audit built for engineering leads and founders at SaaS teams paying $1,000–$20,000+/month across OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, Groq, and Together AI. Visitors can describe their workload in plain English or enter multi-line traffic manually, inspect benchmark-backed model downgrades, prompt caching, batching, and routing savings without double-counting, and generate a shareable public report URL with a dynamic Open Graph savings card.
 
-- **Live Deployed URL:** *(Scheduled for Day 5 live Vercel deploy — `2026-12-20`)*
+- **Live Deployed URL:** https://tokentrim-meterline.netlify.app
+- **Live Public Report Example:** https://tokentrim-meterline.netlify.app/r/8YENOwA3Afs
 - **GitHub Repository:** https://github.com/Pbhacks/tokentrim
+
+## Verified Mobile Lighthouse Scores (Deployed URL)
+
+Measured via Lighthouse mobile emulation against `https://tokentrim-meterline.netlify.app` on `2026-12-20`:
+
+- **Performance:** `97 / 100` (requirement: `>= 85`)
+- **Accessibility:** `100 / 100` (requirement: `>= 90`)
+- **Best Practices:** `100 / 100` (requirement: `>= 90`)
+- **SEO:** `100 / 100`
 
 ## Screenshots & Demo Video
 
-*(Screenshots and demo recording link will be added on Day 5 after live Vercel deployment verification.)*
+- **Demo Video Link:** _[Add 60–90s Loom / screen walkthrough URL before submitting Google Form]_
+
+### Plain-English Intake & Multi-Line Workload Builder
+![TokenTrim Intake and Workload Builder](docs/screenshots/01-intake-and-builder.png)
+
+### Optimization Results, Waterfall Chart & Top-3 Options (`/r/8YENOwA3Afs`)
+![TokenTrim Optimization Results and Waterfall Chart](docs/screenshots/02-public-report.png)
+
+### Dynamically Generated Open Graph Card (`/r/8YENOwA3Afs/opengraph-image`)
+![TokenTrim Dynamic Open Graph Card](docs/screenshots/03-opengraph-card.png)
+
+### Mobile Responsive View (`360px` Lighthouse Viewport)
+![TokenTrim Mobile View](docs/screenshots/04-mobile-home.jpg)
 
 ## Quick Start
 
@@ -46,7 +68,18 @@ Run the full verification suite:
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-### 3. Deploy (Vercel)
+### 3. Deploy (Netlify or Vercel)
+
+**Netlify (used for live deployment via `netlify.toml`):**
+
+```bash
+netlify sites:create -n tokentrim-meterline
+netlify env:import .env.local
+netlify env:set NEXT_PUBLIC_APP_URL "https://tokentrim-meterline.netlify.app"
+netlify deploy --build --prod
+```
+
+**Vercel:**
 
 1. Import `Pbhacks/tokentrim` in Vercel (Next.js App Router auto-detected).
 2. Add the environment variables above in **Project Settings -> Environment Variables**.
@@ -57,5 +90,5 @@ npm run lint && npm run typecheck && npm test && npm run build
 1. **Sequential lever waterfall over independent percentages:** Computing caching on a frontier model you just recommended replacing double-counts savings. Applying `Downgrade -> Caching (on new model) -> Batch -> 35% Routing -> 20% Meterline` guarantees `sum(levers) === totalSavings`, at the cost of showing lower headline caching numbers when a model downgrade already slashed input cost.
 2. **LLM strictly isolated to plain-English intake (`POST /api/intake`):** Letting an LLM estimate pricing or pick cheaper models invites hallucinated token rates. Keeping all math and tier gating deterministic in TypeScript trades conversational flexibility in results for 100% reproducible, testable numbers and an offline-capable manual fallback.
 3. **Server-side recalculation on `POST /api/reports`:** Rather than persisting client-posted savings totals, the API validates `WorkloadLine[]` and re-runs `optimizeWorkload()` on the server. This adds a few milliseconds per save but prevents visitors from forging inflated `$100k/mo` numbers onto public `/r/[id]` OG cards.
-4. **Custom SVG waterfall chart over heavy charting libraries:** Skipping Recharts/Chart.js keeps the home bundle (`/` First Load JS ~137 kB) fast for mobile Lighthouse Performance (`>= 85`) and gives full WCAG contrast control, trading interactive hover tooltips for instant SSR/print-friendly clarity.
+4. **Custom SVG waterfall chart over heavy charting libraries:** Skipping Recharts/Chart.js keeps the home bundle (`/` First Load JS ~137 kB) fast for mobile Lighthouse Performance (`97 / 100`) and gives full WCAG contrast control, trading interactive hover tooltips for instant SSR/print-friendly clarity.
 5. **Conservative `90%` cache hit + `1.25x` write penalty + prefix threshold guard:** Modeling real TTL expiry penalties and `1,024`–`2,048` token minimums reduces estimated savings on short prompts compared to naive calculators, but earns trust from engineers who have seen Anthropic/OpenAI cache misses in production.
