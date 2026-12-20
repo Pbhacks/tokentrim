@@ -69,6 +69,22 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (
+    !process.env.GEMINI_API_KEY?.trim() &&
+    !process.env.OPENAI_API_KEY?.trim()
+  ) {
+    return NextResponse.json(
+      {
+        ok: false,
+        fallbackToManual: true,
+        code: "NO_KEY",
+        error:
+          "AI intake is currently turned off (no server LLM key configured). Switched to manual workload mode.",
+      },
+      { status: 503 }
+    );
+  }
+
   const budget = await reserveDailyLlmBudget();
   if (!budget.allowed) {
     return NextResponse.json(
