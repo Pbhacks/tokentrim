@@ -1,6 +1,6 @@
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { WorkloadBuilder } from "@/components/WorkloadBuilder";
-import { MODEL_CATALOG, PROVIDER_META } from "@/lib/pricing/catalog";
+import { PROVIDER_META } from "@/lib/pricing/catalog";
 
 const BENCHMARK_EXAMPLES = [
   {
@@ -51,32 +51,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#f5f5f7] text-[#1d1d1f] transition-colors dark:bg-[#050507] dark:text-[#f5f5f7]">
-      <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-[#050507]/80">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#1d1d1f] font-mono text-xs font-bold text-sky-400 dark:bg-white/10 dark:text-sky-300">
-              TT
-            </div>
-            <span className="text-base font-semibold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">
-              TokenTrim
-            </span>
-            <span className="hidden rounded-full bg-black/[0.05] px-2.5 py-0.5 text-[11px] font-medium text-[#424245] sm:inline-block dark:bg-white/10 dark:text-[#a1a1a6]">
-              by Meterline
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-3 text-xs font-medium text-[#6e6e73] md:flex dark:text-[#a1a1a6]">
-              <span>{providerCount} Providers</span>
-              <span aria-hidden="true">·</span>
-              <span>{MODEL_CATALOG.length} Models</span>
-              <span aria-hidden="true">·</span>
-              <span>No Login Required</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-16">
         <section className="mx-auto max-w-3xl text-center">
@@ -166,17 +141,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="mt-8 border-t border-black/[0.06] bg-white/70 backdrop-blur-md dark:border-white/10 dark:bg-[#050507]/80">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-[#6e6e73] sm:px-6 dark:text-[#a1a1a6]">
-          <span>
-            TokenTrim by Meterline. Deterministic pricing verified 2026-12-16.
-          </span>
-          <span>
-            OpenAI · Anthropic · Google Gemini · Mistral · DeepSeek · Groq ·
-            Together AI
-          </span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

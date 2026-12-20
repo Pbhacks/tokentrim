@@ -525,11 +525,15 @@ export function WorkloadBuilder() {
                           e.target.value as ProviderId
                         )
                       }
-                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400 dark:focus:bg-[#1a1a22]"
                     >
                       {(Object.keys(PROVIDER_META) as ProviderId[]).map(
                         (pid) => (
-                          <option key={pid} value={pid}>
+                          <option
+                            key={pid}
+                            value={pid}
+                            className="bg-white text-[#1d1d1f] dark:bg-[#1a1a22] dark:text-[#f5f5f7]"
+                          >
                             {PROVIDER_META[pid].label}
                           </option>
                         )
@@ -554,10 +558,14 @@ export function WorkloadBuilder() {
                       onChange={(e) =>
                         updateLine(index, "modelId", e.target.value)
                       }
-                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400 dark:focus:bg-[#1a1a22]"
                     >
                       {providerModels.map((m) => (
-                        <option key={m.id} value={m.id}>
+                        <option
+                          key={m.id}
+                          value={m.id}
+                          className="bg-white text-[#1d1d1f] dark:bg-[#1a1a22] dark:text-[#f5f5f7]"
+                        >
                           {m.name} (${m.inputPer1M}/${m.outputPer1M} per 1M)
                         </option>
                       ))}
@@ -596,7 +604,7 @@ export function WorkloadBuilder() {
                           Math.max(1, Number(e.target.value) || 0)
                         )
                       }
-                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 font-mono text-sm text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 font-mono text-sm text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400 dark:focus:bg-[#1a1a22]"
                     />
                   </div>
 
@@ -625,7 +633,7 @@ export function WorkloadBuilder() {
                           Math.max(1, Number(e.target.value) || 0)
                         )
                       }
-                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 font-mono text-sm text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 font-mono text-sm text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400 dark:focus:bg-[#1a1a22]"
                     />
                   </div>
 
@@ -654,7 +662,7 @@ export function WorkloadBuilder() {
                           Math.max(1, Number(e.target.value) || 0)
                         )
                       }
-                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 font-mono text-sm text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 font-mono text-sm text-[#1d1d1f] tabular-nums focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400 dark:focus:bg-[#1a1a22]"
                     />
                   </div>
 
@@ -679,10 +687,14 @@ export function WorkloadBuilder() {
                           e.target.value as TaskType
                         )
                       }
-                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400 dark:focus:bg-[#1a1a22]"
                     >
                       {(Object.keys(TASK_LABELS) as TaskType[]).map((t) => (
-                        <option key={t} value={t}>
+                        <option
+                          key={t}
+                          value={t}
+                          className="bg-white text-[#1d1d1f] dark:bg-[#1a1a22] dark:text-[#f5f5f7]"
+                        >
                           {TASK_LABELS[t]}
                         </option>
                       ))}
@@ -710,13 +722,24 @@ export function WorkloadBuilder() {
                           e.target.value as QualityRequirement
                         )
                       }
-                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400"
+                      className="mt-1.5 w-full rounded-2xl border border-black/10 bg-[#f5f5f7]/60 px-3 py-2 text-sm text-[#1d1d1f] focus:border-[#0071e3] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#1a1a22] dark:text-[#f5f5f7] dark:focus:border-sky-400 dark:focus:bg-[#1a1a22]"
                     >
-                      <option value="must_stay_frontier">
+                      <option
+                        value="must_stay_frontier"
+                        className="bg-white text-[#1d1d1f] dark:bg-[#1a1a22] dark:text-[#f5f5f7]"
+                      >
                         Must stay frontier
                       </option>
-                      <option value="good_enough">Good enough is fine</option>
-                      <option value="cheapest_that_works">
+                      <option
+                        value="good_enough"
+                        className="bg-white text-[#1d1d1f] dark:bg-[#1a1a22] dark:text-[#f5f5f7]"
+                      >
+                        Good enough is fine
+                      </option>
+                      <option
+                        value="cheapest_that_works"
+                        className="bg-white text-[#1d1d1f] dark:bg-[#1a1a22] dark:text-[#f5f5f7]"
+                      >
                         Cheapest that works
                       </option>
                     </select>

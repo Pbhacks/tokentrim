@@ -283,11 +283,13 @@ export function LeadCaptureCard({ report, lines }: LeadCaptureCardProps) {
             id="lead-spend-band"
             value={spendBand}
             onChange={(e) => setSpendBand(e.target.value)}
-            className="mt-1.5 w-full rounded-2xl border border-white/15 bg-[#111116] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+            className="mt-1.5 w-full rounded-2xl border border-white/15 bg-[#111116] px-3 py-2 text-sm text-white focus:border-sky-400 focus:bg-[#111116] focus:outline-none"
           >
-            <option value="">Select band...</option>
+            <option value="" className="bg-[#111116] text-white">
+              Select band...
+            </option>
             {SPEND_BANDS.map((band) => (
-              <option key={band} value={band}>
+              <option key={band} value={band} className="bg-[#111116] text-white">
                 {SPEND_BAND_LABELS[band]}
               </option>
             ))}
