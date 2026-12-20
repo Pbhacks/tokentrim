@@ -33,8 +33,9 @@ yarn-error.log*
 .env*
 !.env.example
 
-# Local assignment brief
+# Local assignment brief & demo video assets
 Instructions/
+Video for demo/
 
 # TypeScript
 *.tsbuildinfo
